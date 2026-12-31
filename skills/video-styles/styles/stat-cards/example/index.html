@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Stat cards</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --base: #16292b; --surface: #1e3538; --line: #35504f; --text: #e6eeeb; --muted: #9fb3ab; --accent: #ff8a1f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--base); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: radial-gradient(circle at 50% 42%, #29474a 0%, #1b3134 48%, #122325 100%); font-family: "Outfit", sans-serif; color: var(--text); }
+      #stage { position: absolute; inset: 0; perspective: 2600px; }
+      #shadow { position: absolute; left: 90px; top: 110px; width: 900px; height: 1180px; border-radius: 60px; background: rgba(4, 14, 15, .7); filter: blur(34px); }
+      #card { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .face { position: absolute; inset: 0; backface-visibility: hidden; }
+      #back { transform: rotateY(180deg); }
+      canvas { position: absolute; inset: 0; width: 1080px; height: 1350px; display: block; }
+      #panel { position: absolute; left: 84px; top: 918px; width: 678px; height: 348px; background: var(--surface); border-top: 12px solid var(--accent); border-bottom-left-radius: 34px; padding: 18px 34px 0 34px; }
+      .title { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+      #name { font-size: 50px; font-weight: 800; letter-spacing: -0.01em; }
+      .legend { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 500; color: #c3d2cc; }
+      .legend i, .rival { display: block; width: 5px; height: 32px; border-radius: 3px; background: var(--text); }
+      .legend i { height: 24px; }
+      .stat { position: relative; margin-top: 12px; }
+      .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 600; line-height: 38px; }
+      .row b { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .bar { position: relative; height: 20px; margin-top: 4px; border-radius: 6px; background: #122325; }
+      .fill { position: absolute; inset: 0; border-radius: 6px; transform-origin: 0 50%; background: var(--muted); }
+      .hot .fill { background: var(--accent); } .hot b { color: var(--accent); }
+      .rival { position: absolute; top: -6px; margin-left: -2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1350">
+      <div id="stage" class="clip" data-start="0" data-duration="6" data-track-index="0" data-layout-allow-overflow>
+        <div id="shadow"></div>
+        <div id="card">
+          <div class="face" id="front">
+            <canvas id="portrait" width="1080" height="1350"></canvas>
+            <div id="panel" data-layout-allow-overlap>
+              <div class="title"><span id="name">Ginger</span><span class="legend"><i></i>average cat</span></div>
+              <div class="stat" id="charm"><div class="row"><span>Charm</span><b>0</b></div><div class="bar"><div class="fill"></div><div class="rival"></div></div></div>
+              <div class="stat hot" id="mischief"><div class="row"><span>Mischief</span><b>0</b></div><div class="bar"><div class="fill"></div><div class="rival"></div></div></div>
+              <div class="stat" id="remorse"><div class="row"><span>Remorse</span><b>0</b></div><div class="bar"><div class="fill"></div><div class="rival"></div></div></div>
+            </div>
+            <canvas id="actors" width="1080" height="1350" data-layout-allow-overlap></canvas>
+          </div>
+          <div class="face" id="back"><canvas id="reverse" width="1080" height="1350"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <script src="assets/acting.js"></script>
+    <script src="assets/cat-shape.js"></script>
+    <script src="assets/portrait.js"></script>
+    <script src="assets/card.js"></script>
+  </body>
+</html>

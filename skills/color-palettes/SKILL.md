@@ -35,6 +35,14 @@ Values are in `palettes.json`, the visual page is `preview.html`.
 | Navy and red | `navy-red` | Reliable services: documents, bookings, finance | Screens full of errors: the accent competes with error red |
 | Deep teal and orange | `teal-orange` | Dark dashboards, developer tools, video and social cards | Weddings, print documents, long reading |
 | Gold and cobalt | `gold-cobalt` | One advertising page, launch video, poster | Any working screen |
+| Obsidian and red | `obsidian-red` | Services and dark panels | Screens full of errors: the accent competes with error red |
+| Raspberry and butter | `raspberry-butter` | Ads and videos | Working screens |
+| Charcoal, violet and lime | `charcoal-violet-lime` | Video and social only | Websites and working screens |
+
+- `obsidian-red`: text on the red is black; white on it fails (4.2).
+- `raspberry-butter`: the pink passes on the raspberry only just, so `muted` equals `text`; separate by size and weight.
+- `charcoal-violet-lime`: the violet is a fill with white text on it, never text on charcoal (3.1). On a website it reads
+  as a template colour and `ai-slop-check` may flag it. `second` is a fill in this palette; text uses `text`.
 
 Offer the two that fit best, name your own pick with one reason, show them in the preview and wait for the choice.
 If none fits, build a new one from the product's subject and run it through the check.

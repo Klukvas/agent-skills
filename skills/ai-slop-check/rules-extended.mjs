@@ -1,4 +1,13 @@
-// Extended tells: not from the source list of 20, added by review. Same shape as rules.mjs; they share the soft budget.
+// Extended tells: not from the source list of 20, added by review. Same shape as rules.mjs; the soft ones share the soft budget.
+import {
+  cardZoomLines,
+  emojiIconLines,
+  isEmojiCopy,
+  isPlaceholderCopy,
+  placeholderLines,
+  TEMPLATE_HEX,
+  templateAccentButtons,
+} from "./rule-detectors.mjs";
 import { word } from "./rule-helpers.mjs";
 
 export const extendedRules = [
@@ -19,7 +28,7 @@ export const extendedRules = [
     hint: "Placeholder avatars, generic testimonials, 'Trusted by' strips with stand-in logos.",
     fix: "Show only real customers, reviews and logos you have permission to use, or nothing.",
     code: /pravatar\.cc|randomuser\.me|ui-avatars\.com|thispersondoesnotexist|xsgames\.co\/randomusers|\bAcme\b/i,
-    copy: /^(trusted|loved|used) by\b|\b(trusted|loved) by\s+(\d|thousands|millions|teams|leading)|^нам довіряють|^нам доверяют|\bLorem ipsum\b/i,
+    copy: /^(trusted|loved|used) by\b|\b(trusted|loved) by\s+(\d|thousands|millions|teams|leading)|^нам довіряють|^нам доверяют/i,
   },
   {
     id: "stock-verbs",
@@ -54,11 +63,45 @@ export const extendedRules = [
   {
     id: "untouched-defaults",
     n: "E4",
-    title: "Component-kit defaults left untouched",
+    title: "Component-kit and template defaults left untouched",
     severity: "soft",
-    hint: "The shadcn/ui default theme values, unchanged.",
-    fix: "Set the brand's own primary color and radius through the theme.",
+    hint: "shadcn/ui theme values, Tailwind indigo/violet as the accent, a starter page title. A real violet brand is allowlisted.",
+    fix: "Set the brand's own primary color, radius and page title.",
+    code: /(<title>\s*|\btitle["']?\s*:\s*["'`])(Create Next App|Vite \+ React)/,
+    file: templateAccentButtons,
     token: (name, value) =>
-      /^--primary$/.test(name) && /^(222\.2 47\.4% 11\.2%|oklch\(0\.205 0 0\)|240 5\.9% 10%)$/.test(value.trim()),
+      (/^--primary$/.test(name) && /^(222\.2 47\.4% 11\.2%|oklch\(0\.205 0 0\)|240 5\.9% 10%)$/.test(value.trim())) ||
+      (/^--(color-)?(primary|accent)$/.test(name) && TEMPLATE_HEX.test(value.trim())),
+  },
+  {
+    id: "emoji-icons",
+    n: "E5",
+    title: "Emoji used as icons",
+    severity: "soft",
+    hint: "Emoji in headings, buttons, navigation or feature labels. Chat text, reactions and language flags are not this.",
+    fix: "Use one icon set drawn for the interface, or no icon.",
+    file: emojiIconLines,
+    copy: { test: isEmojiCopy },
+  },
+  {
+    id: "lazy-motion",
+    n: "E6",
+    title: "Transition-all and zooming cards",
+    severity: "soft",
+    hint: "`transition-all` / `transition: all`, and cards that grow on hover.",
+    fix: "Transition the named properties; show hover with border or background, not scale.",
+    code: /(?<![\w-])transition-all(?![\w-])|(?<![\w-])transition(-property)?:\s*["']?all\b|\btransition(Property)?:\s*["'`]all\b/,
+    file: cardZoomLines,
+  },
+  {
+    id: "placeholders",
+    n: "E7",
+    title: "Leftover placeholders",
+    severity: "hard",
+    hint: "Lorem ipsum, TBD, TODO, [Name] brackets, unfilled {name}, a price with no number, 000-000 phones. Allowlist an intended one.",
+    fix: "Put in the real value, or remove the line until it exists.",
+    skipPath: /(^|\/)(tests?|docs?|documentation|fixtures|mocks|examples?|seeds?)\//i,
+    file: placeholderLines,
+    copy: { test: isPlaceholderCopy },
   },
 ];

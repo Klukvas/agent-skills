@@ -61,8 +61,9 @@ function scanJson(path, source, rules, warnings) {
   }
   return jsonCopy(data).flatMap(({ key, text }) =>
     rules
+      .filter((rule) => !rule.skipPath?.test(path))
       .filter((rule) => !rule.skipKey?.test(key))
-      .filter((rule) => rule.copy?.test(text) || (rule.copyKey?.test(key) && text.trim() !== ""))
+      .filter((rule) => rule.copy?.test(text, key) || (rule.copyKey?.test(key) && text.trim() !== ""))
       .map((rule) => ({ rule: rule.id, source: "copy", path, where: key, text })),
   );
 }
@@ -78,6 +79,7 @@ function scanSource(path, source, rules) {
   };
   for (const rule of rules) {
     if (rule.pathFilter && !rule.pathFilter.test(path)) continue;
+    if (rule.skipPath?.test(path)) continue;
     lines.forEach((text, index) => {
       if (!text.trim()) return;
       const isSkippedImport = isImport(text) && !rule.matchImports;

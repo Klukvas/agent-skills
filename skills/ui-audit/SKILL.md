@@ -29,6 +29,14 @@ Use the project's isolated preview, synthetic data and a fresh build. Capture th
 
 ## 3. Run the lenses as one worker
 
+**Ask what to remove first.** For each screen name its one job, then list the elements, fields, steps and repeated text
+that job gets done without. Propose removing or hiding each one. Dropping a feature is the owner's call: ask, never
+assume.
+
+**Walk the main task.** Go through it on the 390 px view as a newcomer who is interrupted halfway and comes back. At
+each step: is the next tap clear, is what was typed still there, what shows when it fails? Trace failures in the code;
+a screenshot shows layout, never behaviour.
+
 Read the supplied local skill files directly. Run improve-ui through step 5, ui-quality in review mode, and ai-slop-check through step 4 with the scanner's JSON and strict modes. Compare design contracts and runtime use, keyboard navigation, focus, names, contrast, zoom, touch targets, motion, loading, empty, error and double-submit behavior. Confirm each cited location. Never modify source, add exceptions, write design plans or start another agent. Any unreadable scope is incomplete. Use the actual configured soft budget.
 
 Then run two short checks on the same evidence. They judge use, never taste, and never propose new colours or effects:
@@ -46,7 +54,7 @@ Then run two short checks on the same evidence. They judge use, never taste, and
 Map every finding to one line:
 
 ```
-<severity> <location> — <problem> → <fix> [design|quality|slop|colour|effect]
+<severity> <location> — <problem> → <fix> [design|quality|slop|colour|effect|remove|flow]
 ```
 
 Severity:
@@ -56,6 +64,8 @@ Severity:
 - `ai-slop-check` — a hard tell is `major`. Soft tells become `minor` lines only when their scope or page is over the
   soft budget; otherwise they appear only in the header count.
 - Loud colour — unreadable text or a hidden main action is `major`, the rest `minor`.
+- Removal — `minor`; `major` when the extra part stands between the user and the screen's job.
+- Main task walk — lost input, a silent failure or no clear next step is `major`, the rest `minor`.
 - Landing effects — content or an action unreachable without the effect is `major`, the rest `minor`.
 
 Deduplicate: the same location and the same root cause is one line with both tags, e.g. `[design+slop]`; keep the
@@ -66,7 +76,7 @@ motion physics > interaction quality > design-system conformance > genericness. 
 
 ```
 <surface> (<kind>)
-design: <n> findings · quality: <b> blocker, <M> major, <m> minor · slop: PASS/FAIL (hard x, soft y/budget) · colour: <n> · effects: <n or none>
+design: <n> findings · quality: <b> blocker, <M> major, <m> minor · slop: PASS/FAIL (hard x, soft y/budget) · colour: <n> · effects: <n or none> · remove: <n> · flow: <n>
 
 <merged lines, most severe first, at most 15, then "+N more truncated">
 

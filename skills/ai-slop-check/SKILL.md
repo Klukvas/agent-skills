@@ -1,6 +1,6 @@
 ---
 name: ai-slop-check
-description: Check a web UI for 24 design tells (20 core and 4 extended, including cream backgrounds, sparkle icons, eyebrows, hero glows, three icon cards, made-up stats, fade-in on scroll…) and keep them minimal. Use when asked whether a site, landing or storefront looks AI-generated or generic ("AI slop", "выглядит как ИИ", "шаблонно"), before shipping a redesign, or after building a landing page or hero.
+description: Check a web UI for 27 design tells (20 core and 7 extended, including cream backgrounds, sparkle icons, emoji as icons, template violet accent, eyebrows, hero and shadow glows, three icon cards, made-up stats, transition-all, leftover placeholders…) and keep them minimal. Use when asked whether a site, landing or storefront looks AI-generated or generic ("AI slop", "выглядит как ИИ", "шаблонно"), before shipping a redesign, or after building a landing page or hero.
 ---
 
 # AI slop check
@@ -32,7 +32,7 @@ entries that match nothing.
 
 | # | Tell | Severity | # | Tell | Severity |
 |---|------|----------|---|------|----------|
-| 1 | Arrows on every button | soft | 11 | Blurry glows behind the hero | hard |
+| 1 | Arrows on every button | soft | 11 | Blurry and coloured shadow glows | hard |
 | 2 | Little dots between words | soft | 12 | Instrument Serif | hard |
 | 3 | Overusing eyebrows | soft | 13 | Colored left borders | soft |
 | 4 | Cream backgrounds | soft | 14 | Three icon cards in a row | soft |
@@ -43,10 +43,13 @@ entries that match nothing.
 | 9 | Numbered sections | soft | 19 | Sections fading on a scroll | soft |
 | 10 | Pulsing green dots | soft | 20 | Dithering | hard |
 
-Extended tells, not from the source list, share the soft budget: E1 gradient text and purple-to-blue gradients (soft),
+Extended tells are not from the source list; the soft ones share the soft budget: E1 gradient text and purple-to-blue gradients (soft),
 E2 made-up social proof such as placeholder avatars and "Trusted by" strips (hard), E3 stock AI verbs such as
-supercharge or seamless (soft), E4 component-kit defaults left untouched (soft). Rules live in `rules.mjs` and
-`rules-extended.mjs`.
+supercharge or seamless (soft), E4 component-kit and template defaults left untouched: shadcn theme, indigo/violet
+accent, starter page title (soft), E5 emoji used as icons (soft), E6 `transition-all` and cards that zoom on hover
+(soft), E7 leftover placeholders
+in visible copy: lorem ipsum, TBD, TODO, `[Name]` brackets, `{name}` left in a static HTML page, a price with no
+number, 000-000 phones (hard; an intended one goes to the allowlist). Rules live in `rules.mjs` and `rules-extended.mjs`, their longer detectors in `rule-detectors.mjs`.
 
 **App surfaces** (admin, dashboards, account, checkout) follow other conventions: in a scope of kind `app` the tells 3,
 7, 9, 13, 14 and E3 are off, and 6 and 11 are soft. Mark such scopes in the project config (step 6); without one, infer app and marketing groups from paths and controls. For ambiguous surfaces use `--kind app` or `--kind marketing`. Never count incomplete coverage as PASS.
@@ -55,6 +58,7 @@ supercharge or seamless (soft), E4 component-kit defaults left untouched (soft).
 
 A hit is a lead, not a verdict. Open the file and decide:
 
+- **A real violet brand** hit by E4: allowlist `untouched-defaults` with the brand as the reason.
 - **A real tell**: goes in the report with `file:line` and the fix.
 - **A justified use or a false positive** (an alert stripe, a blockquote, a skeleton that pulses, a mocked dashboard in
   a screenshot, a brand that chose its serif): add an allowlist entry with its reason and list it in the report. For a
@@ -72,7 +76,10 @@ or landing first, at 1440 and 390 px wide, in each theme the site has. Scroll ev
 animations fire. On each page count the soft tells: exceeding the configured soft budget on a page fails it, even if the scanner passes.
 Ask: does every block sit in a bordered box, is there a row of three icon cards, an uppercase label above more than one
 heading, a pill above the H1, an italic word in a headline, numbered sections, a glow, a pulsing dot, a dithered
-picture, a number nobody can back up? If no server can start, write "visual pass: not checked".
+picture, a number nobody can back up, an emoji standing in for an icon?
+
+Then look at the logo and the name. Swap in a stranger's: if nothing else on the page starts to look out of place,
+report it as "generic", even with zero hits. If no server can start, write "visual pass: not checked".
 
 ## 4. Report
 
@@ -90,6 +97,8 @@ checked.
   values: they are design decisions.
 - Fix by removing or simplifying. Do not swap a tell for its opposite or for a new decorative device: a plain layout
   that says what the offer is beats an unusual one.
+- Never fix a tell by landing on the neutral template look (white page, grey cards, black button, default font). Keep
+  or bring forward what is specific to this product.
 - Do not invent facts to fill a slot: brand or people names, prices, addresses, dates, equipment or product claims. Use
   a clearly marked placeholder such as `[Studio name]`, or leave the slot out. Tells 17 and E2 catch only stats and
   social proof.

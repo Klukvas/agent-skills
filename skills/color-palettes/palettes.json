@@ -19,5 +19,26 @@
     "avoid_for": "Any working screen: this much yellow tires the eyes",
     "base": "#D9A23A", "surface": "#E5B558", "second": "#1E1F24", "text": "#1E1F24", "muted": "#3A3528", "line": "#B08225",
     "accent": "#1F3DE0", "on_accent": "#FFFFFF", "on_second": "#FFFFFF"
+  },
+  "obsidian-red": {
+    "title": "Obsidian and red", "mode": "dark",
+    "good_for": "Services and dark panels",
+    "avoid_for": "Screens full of errors: the accent competes with error red",
+    "base": "#111217", "surface": "#1A1C23", "second": "#DFE5EB", "text": "#DFE5EB", "muted": "#9AA3AE", "line": "#2E323C",
+    "accent": "#EF233C", "on_accent": "#000000", "on_second": "#111217"
+  },
+  "raspberry-butter": {
+    "title": "Raspberry and butter", "mode": "dark",
+    "good_for": "Ads and videos",
+    "avoid_for": "Working screens: the raspberry base tires the eyes",
+    "base": "#BC164D", "surface": "#A81445", "second": "#FFD0DF", "text": "#FFD0DF", "muted": "#FFD0DF", "line": "#D4557E",
+    "accent": "#FFE164", "on_accent": "#4A0A20", "on_second": "#8E0F3A"
+  },
+  "charcoal-violet-lime": {
+    "title": "Charcoal, violet and lime", "mode": "dark",
+    "good_for": "Video and social only",
+    "avoid_for": "Websites and working screens: the violet reads as a template colour and ai-slop-check may flag it",
+    "base": "#18181C", "surface": "#222228", "second": "#723BFA", "text": "#F2F2F4", "muted": "#A8A8B3", "line": "#36363F",
+    "accent": "#B9F500", "on_accent": "#18181C", "on_second": "#FFFFFF"
   }
 }

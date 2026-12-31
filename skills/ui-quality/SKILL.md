@@ -1,6 +1,6 @@
 ---
 name: ui-quality
-description: UI quality for a screen, form, modal, sheet, table, list, toast, or navigation flow you build or review — loading skeletons, undo with a restore path, touch targets, safe-area insets, tabular numbers, one-time-code fields, form double-submit guards, interruptible motion, empty/error states, plus triggered patterns like optimistic updates, command menus, delete collapse, toast stack, checkmark draw, drag lift, button label morph, icon swap, number roll, tab glide or step slide (интерфейс, вёрстка, экран).
+description: UI quality for a screen, form, modal, sheet, table, list, toast, or navigation flow you build or review — loading skeletons, undo with a restore path, touch targets, safe-area insets, tabular numbers, one-time-code fields, form double-submit guards, interruptible motion, empty/error states, long and large data, plus triggered patterns like optimistic updates, command menus, delete collapse, toast stack, checkmark draw, drag lift, button label morph, icon swap, number roll, tab glide or step slide (интерфейс, вёрстка, экран).
 ---
 
 # UI Quality
@@ -15,7 +15,7 @@ Skip for backend-only work (API, jobs, migrations), CLI or log output, video and
 
 ## Two modes
 
-**Build mode.** Enumerate the surfaces in the change first — `form, modal, sheet/overlay, list/feed, table/detail, navigation, toast` — then apply rules 1–9 wherever the surface exists, and conditionals only where their trigger is true.
+**Build mode.** Enumerate the surfaces in the change first — `form, modal, sheet/overlay, list/feed, table/detail, navigation, toast` — then apply rules 1–10 wherever the surface exists, and conditionals only where their trigger is true.
 
 **Review mode.** List the surfaces, walk the rules, report findings, produce the skip lines. Do not refactor unless asked.
 
@@ -97,7 +97,9 @@ Skip for backend-only work (API, jobs, migrations), CLI or log output, video and
 
 8. **Motion is interruptible and reduced-motion aware.** Any transition the user can trigger mid-flight — open/close, expand, drag, sheet, route change — accepts a new target at any moment: spring- or velocity-based, retargetable, never a `setTimeout` chain. Every animation honours `prefers-reduced-motion`: keep the feedback and drop the travel, replacing movement with a short cross-fade (~150 ms). No information is carried by motion alone. *Check:* toggle rapidly, reverse a drag halfway, find the media query in the diff. Physics: see `apple-design` and `emil-design-eng`.
 
-9. **Empty, error, and offline states exist.** A zero-result filter names the next action; a failed request offers retry and preserves typed input; offline says what still works and what will be sent later. *Check:* force a zero-result filter, then a failed request with DevTools offline.
+9. **Empty, error, and offline states exist.** A zero-result filter names the next action; a failed request offers retry and preserves typed input; offline says what still works and what will be sent later. A failed load never looks like empty or zero: no "No items yet", no `0` total. Totals and "recent" lists are computed over all data (a server aggregate or query), not over the loaded page. *Check:* force a zero-result filter, then fail the request with DevTools offline; load more than one page of data and compare totals and "recent" with the full set.
+
+10. **The screen survives bad data.** Feed it a name of 100+ characters, 0, 1 and 1000 rows, amounts in the millions, and the longest language the site ships. Text wraps or truncates with the full value reachable, nothing overlaps or scrolls sideways, and the main action stays on screen. Buttons and columns take no fixed width; flex and grid children that hold text get `min-width: 0`. *Check:* seed each case and look at 390 and 1440 px.
 
 ## Conditional patterns
 
@@ -160,7 +162,7 @@ nit src/components/Sheet.tsx:31 — 300ms close → 200ms ease-out, matching the
 - `minor` — weak but shippable.
 - `nit` — taste level, no behavior change.
 
-Default severity when a rule is simply absent: rule 7 → `blocker`; rules 1, 2, 3, 9 → `major`; rules 5, 8 → `minor`; rule 4 → `blocker` on a device, `major` while `unverified`. Report a repeated defect once, listing the extra locations after the first.
+Default severity when a rule is simply absent: rule 7 → `blocker`; rules 1, 2, 3, 9, 10 → `major`; rules 5, 8 → `minor`; rule 4 → `blocker` on a device, `major` while `unverified`. Report a repeated defect once, listing the extra locations after the first.
 
 Cap at 15 findings: keep the top by severity and append `+N more truncated`. Quote the line or selector you evaluated — a finding you cannot locate is not a finding. Close with the skip lines. If nothing is found, list what was checked.
 

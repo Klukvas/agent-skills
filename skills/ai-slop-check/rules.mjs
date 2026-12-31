@@ -4,6 +4,7 @@
 // severity     "hard": should not appear without an allowlist entry and a reason. "soft": fine in moderation.
 // app          how the rule behaves in a scope of kind "app" (admin, dashboard, account, checkout): "off" or "soft".
 // severityFor  optional (hit) => severity, when one rule is hard in some places and soft in others.
+// copy.test also receives the JSON key path (undefined for source files).
 // code         regex per logical source line (comments stripped; className blocks joined; import lines skipped
 //              unless matchImports).
 // copy         regex or { test } per piece of user-facing text: JSON copy values, string literals, JSX/HTML text.
@@ -11,6 +12,7 @@
 // copyKey      regex per JSON key path whose value is non-empty copy. skipKey: JSON keys the copy test ignores.
 // file         (lines, path) => line indexes that hit. token: (name, value) => boolean for CSS-ish declarations.
 // fix          one line: what to do instead.
+import { glowShadowLines } from "./rule-detectors.mjs";
 import { hasClippedRun, isCream, isSloganList, nearHeading, word } from "./rule-helpers.mjs";
 
 const ARROW = "[→➜➔⟶↗]";
@@ -141,12 +143,13 @@ export const rules = [
   {
     id: "glows",
     n: 11,
-    title: "Blurry glows behind the hero",
+    title: "Blurry glows behind the hero and coloured glow shadows",
     severity: "hard",
     app: "soft",
-    hint: "Big blurred gradient blobs. backdrop-blur on overlays and faint gradients are not this.",
-    fix: "Use a flat brand background or a real product image.",
-    code: /(?<!backdrop-)\bblur-(xl|2xl|3xl)\b|(?<!backdrop-)\bblur-\[\d{2,}px\]|(?<![\w-])filter:\s*["']?blur\(\s*\d{2,}px|radial-gradient\([^)]*transparent/,
+    hint: "Big blurred gradient blobs, coloured shadow glows. backdrop-blur, neutral shadows and focus rings are not this.",
+    fix: "Use a flat brand background or a real product image; keep shadows neutral and offset.",
+    code: /(?<!backdrop-)\bblur-(xl|2xl|3xl)\b|(?<!backdrop-)\bblur-\[\d{2,}px\]|(?<![\w-])filter:\s*["']?blur\(\s*\d{2,}px|radial-gradient\([^)]*transparent|(?<![\w-])(drop-)?shadow-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}(?![\w-])(?!\/(?:10|\d)(?![\d.])|\/\[0?\.0)/,
+    file: glowShadowLines,
   },
   {
     id: "instrument-serif",

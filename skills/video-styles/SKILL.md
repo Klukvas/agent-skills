@@ -1,6 +1,6 @@
 ---
 name: video-styles
-description: Pick and apply an illustrated animation style for a video — whiteboard, paper cutout, clay and others — from samples that show one scene in every style. Use before making a drawn or character video when the look is not decided, or when the owner asks "в каком стиле", "выбор анимации", "стиль видео", "покажи варианты стиля". Not for UI motion (ui-quality) or for copying one given video (reverse-any-video).
+description: Pick and apply an illustrated animation style for a video — whiteboard, paper cutout, clay, math blueprint, stat cards, white studio 3D — from samples that show one scene in every style. Use before making a drawn or character video when the look is not decided, or when the owner asks "в каком стиле", "выбор анимации", "стиль видео", "покажи варианты стиля". Not for UI motion (ui-quality) or for copying one given video (reverse-any-video).
 ---
 
 # Video styles
@@ -21,6 +21,12 @@ values and a working example to copy from.
 | Paper cutout | `paper-cutout` | Story shorts, onboarding, health, education, home and food products, greetings, mascots | Dense UI walkthroughs, data, hard tech or finance pitches, very fast cuts |
 | Whiteboard | `whiteboard` | Explainers, how it works, processes and comparisons, B2B and education with a voice-over | Luxury or mood films, dense UI demos, dark or many-coloured brands |
 | Stop-motion clay | `clay` | Friendly consumer products, food, kids, pets, home; one short physical gag; loops | Dense UI, data, finance or medical tone, long text, fast cuts, many characters. The most expensive to reuse: a new character is new shader code |
+| Math blueprint | `math-blueprint` | How something works, calculations, engineering, fintech logic, education: a drawing with measures and a formula | Warm or emotional stories, food, fashion, small children, long text |
+| Stat cards | `stat-cards` | Comparing plans or competitors, feature or team introductions, rankings, quizzes, social posts | Explaining a process, more than four stats, long text, serious medical or legal messages |
+| White studio 3D | `white-studio-3d` | Product hero shots, hardware, packaging, toys, mascots, launches with a clean premium tone | Dense UI, data, stories with many places, handmade tone. Slow to render: use few passes while working |
+
+Quick pick by the job: a story → `paper-cutout` or `clay`; a process with a voice-over → `whiteboard`; a mechanism with
+numbers → `math-blueprint`; A against B → `stat-cards`; one object to admire → `white-studio-3d`.
 
 ## Applying
 
