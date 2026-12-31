@@ -1,0 +1,23 @@
+{
+  "navy-red": {
+    "title": "Navy and red", "mode": "light",
+    "good_for": "Services that must feel reliable: documents, bookings, finance",
+    "avoid_for": "Screens full of errors and warnings: the accent competes with error red",
+    "base": "#F4F6F9", "surface": "#FFFFFF", "second": "#1B3350", "text": "#1B3350", "muted": "#52647A", "line": "#D5DCE5",
+    "accent": "#D92F20", "on_accent": "#FFFFFF", "on_second": "#FFFFFF"
+  },
+  "teal-orange": {
+    "title": "Deep teal and orange", "mode": "dark",
+    "good_for": "Dark dashboards, developer tools, video and social cards",
+    "avoid_for": "Weddings, documents for print, long reading",
+    "base": "#16292B", "surface": "#1E3538", "second": "#9FB3AB", "text": "#E6EEEB", "muted": "#9FB3AB", "line": "#35504F",
+    "accent": "#FF8A1F", "on_accent": "#16292B", "on_second": "#16292B"
+  },
+  "gold-cobalt": {
+    "title": "Gold and cobalt", "mode": "light",
+    "good_for": "One advertising page, a launch video, a poster",
+    "avoid_for": "Any working screen: this much yellow tires the eyes",
+    "base": "#D9A23A", "surface": "#E5B558", "second": "#1E1F24", "text": "#1E1F24", "muted": "#3A3528", "line": "#B08225",
+    "accent": "#1F3DE0", "on_accent": "#FFFFFF", "on_second": "#FFFFFF"
+  }
+}

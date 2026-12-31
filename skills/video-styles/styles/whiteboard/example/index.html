@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>Whiteboard style sample</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #e9ecee; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #scene, #board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1350">
+      <div id="scene" class="clip" data-start="0" data-duration="6" data-track-index="0" data-track-kind="graphics">
+        <canvas id="board" width="1080" height="1350"></canvas>
+      </div>
+    </div>
+    <script src="assets/js/marker.js"></script>
+    <script src="assets/js/surface.js"></script>
+    <script src="assets/js/hands.js"></script>
+    <script src="assets/js/acting.js"></script>
+    <script src="assets/js/scene.js"></script>
+    <script src="assets/js/film.js"></script>
+    <script>
+      const drawFrame = createFilm(document.getElementById("board"));
+      // A setter, not onUpdate: the board is redrawn on every seek, in any order.
+      const clock = { now: 0, get t() { return this.now; }, set t(v) { this.now = v; drawFrame(v); } };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: 6, duration: 6, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+      drawFrame(0);
+    </script>
+  </body>
+</html>

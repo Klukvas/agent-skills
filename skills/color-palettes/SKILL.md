@@ -1,0 +1,60 @@
+---
+name: color-palettes
+description: Choose or check a colour palette for a new site, app screen, landing page or video — ready palettes with checked contrast, the 60/30/10 rule, and where the loud colour may go. Use when colours are not decided yet, when a page has too many bright spots, or when asked "подбери цвета", "палитра", "какие цвета", "цвета для сайта/видео". Not for a product whose colours are already approved, except to check how they are used.
+---
+
+# Colour palettes
+
+## The rule: 60 / 30 / 10
+
+- **60% base.** Background and large surfaces. Quiet.
+- **30% second.** Text, headings, header, footer, dark sections.
+- **10% loud.** One colour that marks what the person should press or notice first.
+
+The shares are a feel, not a measurement. What matters is the last one:
+
+1. The loud colour belongs to the main action and to the one state that must be seen. One main button per screen.
+2. Do not spend it on decoration: icons, borders, badges, headings, charts and illustrations take the base or the second.
+3. If removing the loud colour from a place changes nothing for the user, remove it.
+4. Error, warning and success keep their own colours. If the loud colour is red, an error also needs an icon and words.
+5. Meaning never rests on colour alone.
+
+## Before choosing
+
+- **The product already has approved colours or tokens: use them.** Do not replace them with a palette from here. Only check
+  the rule above and the contrast.
+- **No beige, cream or sand backgrounds** in a product interface: they are the most common default of generated pages. Use white or neutral grey.
+- Check the choice against the neighbours in the niche: do not land on the competitor's colour.
+
+## Palettes
+
+Values are in `palettes.json`, the visual page is `preview.html`.
+
+| Palette | id | Good for | Avoid for |
+| --- | --- | --- | --- |
+| Navy and red | `navy-red` | Reliable services: documents, bookings, finance | Screens full of errors: the accent competes with error red |
+| Deep teal and orange | `teal-orange` | Dark dashboards, developer tools, video and social cards | Weddings, print documents, long reading |
+| Gold and cobalt | `gold-cobalt` | One advertising page, launch video, poster | Any working screen |
+
+Offer the two that fit best, name your own pick with one reason, show them in the preview and wait for the choice.
+If none fits, build a new one from the product's subject and run it through the check.
+
+## Applying
+
+- Put the values into the project's tokens by role (`base`, `surface`, `second`, `text`, `muted`, `line`, `accent`,
+  `on-accent`), never as raw hex in components.
+- Text on the loud colour is `on_accent`. White on orange fails (2.4 with a minimum of 4.5), so it is dark there.
+- Derive hover, pressed, focus and disabled from the role and check them too. The other theme needs its own values,
+  not an inversion.
+- In video the same shares hold per shot. In an illustrated style (`video-styles`) its recipe decides where these colours may go.
+
+## Checking
+
+Run `python3 check.py` after any change to `palettes.json`, or `python3 check.py <file>` for a new palette in the same
+format. It checks 4.5 for text and 3.0 for the accent as a shape. Then look at real screens: name every place where the
+loud colour appears and what it tells the user there.
+
+## Adding a palette
+
+Only after the owner has seen it and kept it: a `palettes.json` entry, a table row, a green check, a rebuilt preview
+(`python3 build_preview.py`).
