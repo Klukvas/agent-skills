@@ -126,6 +126,25 @@ Apply a pattern only when you can name the artefact that makes its trigger true.
 - **Number roll (odometer).** Trigger: a single key number that changes while the user watches — a live counter, a total after a filter or plan switch. Roll only the digits that changed in ~200–400 ms with tabular numbers and reserved width; expose the final value once to screen readers. Skip on first load (no count-up from zero), in tables, for numbers that change more than about once a second, and for a price at the moment of payment.
 - **Tab glide.** Trigger: tabs or a segmented control where the user switches views in place. One shared highlight moves and resizes to the chosen tab by transform in ~150–250 ms and retargets if another tab is picked mid-flight. Selection and content switch at once; the highlight never delays them. Place it without animation on first load and after resize, keep it correct when the tab row scrolls or labels change length, and keep the selected state readable without colour or motion. Arrow keys work as in any tablist. Skip for page navigation that reloads the whole view.
 - **Step slide.** Trigger: a multi-step form or wizard. Next brings the new step in from the right, Back from the left (mirrored in RTL), a short ~16–32 px shift with a fade in ~200–250 ms rather than a full-width sweep. Keep entered data, move focus to the new step's heading, and let browser Back match the direction. With reduced motion use a plain fade. Skip for ordinary page navigation and for steps that only reveal one more field.
+- **Expanding nav item.** Trigger: a bottom bar or compact icon menu with 3–5 destinations. The active item opens into icon plus label while the others stay icons; animate in ~200 ms and retarget on a fast second tap. Every icon keeps an accessible name and its hit area. Skip when all labels fit: visible labels are clearer.
+
+## Polish pass
+
+Small defects to look for once the rules above pass. Report them as `minor` or `nit`, except where noted. The project's own tokens win.
+
+- **Fewer alignment lines.** Icon, heading, text and button in one block share one left edge; count the edges and remove the stray one.
+- **Neutrals share one hue.** Warm and cool greys are not mixed on one screen.
+- **Buttons stay on one line** at 320–390 px in the longest language. Shorten the label or stack the buttons; do not shrink the text.
+- **Focus ring is kept.** No `outline: none` without a visible `:focus-visible` replacement (`major`).
+- **Small text is not thin.** Below ~18 px use weight 400 or more.
+- **Full-height screens use `svh`** with a `vh` fallback: under `100vh` the phone's address bar hides the bottom button (`major` when it does).
+- **Overlapping items fade as a group.** Put opacity on the parent, otherwise the overlaps show through.
+- **Row highlight extends outward.** The selected background grows past the text, so the label stays on the same line as its neighbours.
+- **Shadows on a coloured background** take a darker tone of that colour, not grey or black.
+- **Fades over photos are eased** with several stops, so no hard line shows where the gradient ends.
+- **Codes and keys** use `font-variant-numeric: slashed-zero` if the font has it, so 0 and O differ.
+- **Large quotes** hang the opening mark outside the text edge.
+- **Public pages have their own title, description and preview image**; paste the link into a chat to see it.
 
 ## Do not cargo-cult
 

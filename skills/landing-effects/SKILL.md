@@ -68,9 +68,27 @@ Name one pick with its reason and what it costs. If none explains anything on th
 - Use only footage the owner has the right to publish. No customers' photos without their consent.
 - Fallback: the same word in a solid colour.
 
+## Text effects
+
+A light alternative when a scroll effect is too much. It counts as the page's one effect and follows the same rules.
+
+| Effect | What it does | Use when |
+| --- | --- | --- |
+| Word wheel | One word in the headline changes in place | The product serves 3–5 kinds of customer or task |
+| Drawn underline or circle | A line draws once under or around the key words | One phrase carries the offer |
+| Compare | A divider moves between two versions of the text or picture | Before and after is the offer |
+| Scroll fill | Words go from pale to full colour as the reader scrolls | One short statement of up to ~25 words |
+| Unmask | The headline rises from behind a line once, on load | A calm start; under ~600 ms |
+
+- Word wheel: reserve the width of the longest word in every language, 2–3 s per word, and stop after one round. Screen
+  readers get one full sentence.
+- Scroll fill: the pale state still passes contrast, or it is decoration over text that is already readable.
+- Never split words into letters for screen readers or for languages that join letters.
+- Feedback effects ("Copied", tab highlight, button fill) belong to `ui-quality`, not here.
+
 ## Left out on purpose
 
-Image trail, tilt card and cursor label need a mouse. Marquee and sideways scroll distract or lose people. Film grain is
+Image trail, tilt card, cursor label, and letters that are magnetic, repelled or trail the cursor need a mouse. Marquee and sideways scroll distract or lose people. Film grain is
 for video. Do not add them unless the owner asks for one by name.
 
 ## Before calling it done

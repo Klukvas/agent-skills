@@ -14,7 +14,8 @@ values and a working example to copy from.
 2. Otherwise read the table, pick the three that fit the product, the message and where the video will be shown.
 3. Show those three samples (`styles/<id>/sample.mp4`) or the whole `gallery.html`, one line each on why it fits.
    Name your own pick. Wait for the choice.
-4. Never mix two styles in one video unless the change of style is the idea of the video.
+4. Never mix two styles in one video unless the change of style is the idea of the video. For that case follow
+   "One scene, many looks" in `formats.md`.
 
 | Style | id | Good for | Avoid for |
 | --- | --- | --- | --- |
@@ -27,6 +28,9 @@ values and a working example to copy from.
 
 Quick pick by the job: a story → `paper-cutout` or `clay`; a process with a voice-over → `whiteboard`; a mechanism with
 numbers → `math-blueprint`; A against B → `stat-cards`; one object to admire → `white-studio-3d`.
+
+More looks, with a description but no sample yet, are in `catalog.md`: read it when none of these six fits, when the
+owner wants something new or names another look. The owner sends a reference video → add its new looks there.
 
 ## Applying
 

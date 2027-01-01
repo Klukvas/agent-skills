@@ -40,5 +40,47 @@
     "avoid_for": "Websites and working screens: the violet reads as a template colour and ai-slop-check may flag it",
     "base": "#18181C", "surface": "#222228", "second": "#723BFA", "text": "#F2F2F4", "muted": "#A8A8B3", "line": "#36363F",
     "accent": "#B9F500", "on_accent": "#18181C", "on_second": "#FFFFFF"
+  },
+  "black-ocean-ice": {
+    "title": "Black, ocean and ice blue", "mode": "dark",
+    "good_for": "Gadgets, watches, developer tools, dark product pages",
+    "avoid_for": "Weddings, documents for print, long reading",
+    "base": "#091415", "surface": "#112224", "second": "#238687", "text": "#E8F1F1", "muted": "#93A9AA", "line": "#26393B",
+    "accent": "#3FF3F5", "on_accent": "#091415", "on_second": "#000000"
+  },
+  "black-forest-mint": {
+    "title": "Black, forest and mint", "mode": "dark",
+    "good_for": "Clothing, nature, sport, services with a success or money theme",
+    "avoid_for": "Screens with many success states: the accent competes with success green",
+    "base": "#0E1812", "surface": "#17251C", "second": "#1C5235", "text": "#E9F1EC", "muted": "#98AB9F", "line": "#2A3B31",
+    "accent": "#45F597", "on_accent": "#0E1812", "on_second": "#FFFFFF"
+  },
+  "black-purple-pink": {
+    "title": "Black, royal purple and hot pink", "mode": "dark",
+    "good_for": "Fitness, music, events, video and social",
+    "avoid_for": "Finance, documents, calm services; websites that must not look like a template",
+    "base": "#100C14", "surface": "#1B1522", "second": "#2D1058", "text": "#F1EDF5", "muted": "#A79DB2", "line": "#342A40",
+    "accent": "#F73194", "on_accent": "#100C14", "on_second": "#FFFFFF"
+  },
+  "polar-glacier-red": {
+    "title": "Polar white, glacier blue and racing red", "mode": "light",
+    "good_for": "Light product pages, gadgets, travel, delivery, clean services",
+    "avoid_for": "Screens full of errors: the accent competes with error red",
+    "base": "#F1F3F4", "surface": "#FFFFFF", "second": "#9CC6E0", "text": "#1F2A33", "muted": "#55636E", "line": "#D3DBE0",
+    "accent": "#E4002B", "on_accent": "#FFFFFF", "on_second": "#1F2A33"
+  },
+  "black-storm-orange": {
+    "title": "Matte black, storm grey and safety orange", "mode": "dark",
+    "good_for": "Tools, equipment, technical product pages, dark dashboards",
+    "avoid_for": "Screens full of warnings: the accent competes with warning orange",
+    "base": "#1C1D20", "surface": "#26282C", "second": "#5A6068", "text": "#EEF0F2", "muted": "#A3A9B1", "line": "#3A3D43",
+    "accent": "#FF5F00", "on_accent": "#1C1D20", "on_second": "#FFFFFF"
+  },
+  "brown-gold": {
+    "title": "Dark brown and gold", "mode": "dark",
+    "good_for": "Premium services, jewellery, wellbeing, evening events",
+    "avoid_for": "Dense working screens, screens with many warnings",
+    "base": "#221A0C", "surface": "#2E2413", "second": "#826731", "text": "#F3EEE3", "muted": "#B3A78F", "line": "#453820",
+    "accent": "#F5BA45", "on_accent": "#221A0C", "on_second": "#FFFFFF"
   }
 }

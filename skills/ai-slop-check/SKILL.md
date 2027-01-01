@@ -78,6 +78,17 @@ Ask: does every block sit in a bordered box, is there a row of three icon cards,
 heading, a pill above the H1, an italic word in a headline, numbered sections, a glow, a pulsing dot, a dithered
 picture, a number nobody can back up, an emoji standing in for an icon?
 
+Look also for these; the scanner does not see them. Each counts as one soft tell on a marketing page:
+- a fake terminal or code window on a product that is not for developers;
+- blurred colour orbs or a dot grid behind the hero;
+- neon accents on black, or a set of pastel cards, with no link to the product;
+- a list where every line starts with the same checkmark;
+- "It's not X, it's Y" sentences;
+- no real screen, photo or demo of the product anywhere on the page.
+
+Missing terms or privacy links on a site that takes sign-ups or money are not a style matter: report them separately.
+Do not count white backgrounds, a common icon set, a popular font, rounded corners or three price plans by themselves.
+
 Then look at the logo and the name. Swap in a stranger's: if nothing else on the page starts to look out of place,
 report it as "generic", even with zero hits. If no server can start, write "visual pass: not checked".
 

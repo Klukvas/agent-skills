@@ -38,11 +38,25 @@ Values are in `palettes.json`, the visual page is `preview.html`.
 | Obsidian and red | `obsidian-red` | Services and dark panels | Screens full of errors: the accent competes with error red |
 | Raspberry and butter | `raspberry-butter` | Ads and videos | Working screens |
 | Charcoal, violet and lime | `charcoal-violet-lime` | Video and social only | Websites and working screens |
+| Black, ocean and ice blue | `black-ocean-ice` | Gadgets, developer tools, dark product pages | Weddings, print documents, long reading |
+| Black, forest and mint | `black-forest-mint` | Clothing, nature, sport, money or success themes | Screens with many success states: the accent looks like success green |
+| Black, royal purple and hot pink | `black-purple-pink` | Fitness, music, events, video and social | Finance, documents, calm services |
+| Polar white, glacier blue and racing red | `polar-glacier-red` | Light product pages, gadgets, travel, delivery | Screens full of errors: the accent competes with error red |
+| Matte black, storm grey and safety orange | `black-storm-orange` | Tools, equipment, dark dashboards | Screens full of warnings |
+| Dark brown and gold | `brown-gold` | Premium services, jewellery, wellbeing, evening events | Dense working screens |
 
 - `obsidian-red`: text on the red is black; white on it fails (4.2).
 - `raspberry-butter`: the pink passes on the raspberry only just, so `muted` equals `text`; separate by size and weight.
 - `charcoal-violet-lime`: the violet is a fill with white text on it, never text on charcoal (3.1). On a website it reads
   as a template colour and `ai-slop-check` may flag it. `second` is a fill in this palette; text uses `text`.
+- `black-ocean-ice`: text on the ocean green is black; white on it fails (4.35).
+- `black-purple-pink`: text on the pink is dark; white on it fails, although the reference video uses it. The purple is
+  too close to the black to separate blocks by itself: add a line or space. On a website purple may be flagged by
+  `ai-slop-check`.
+- `black-forest-mint`: the forest green is also close to the black; give success states an icon and words.
+- `polar-glacier-red`: the glacier blue is a fill with dark text on it, never text on white.
+- `black-storm-orange`: the reference uses the grey as the base, but orange on it is too weak (about 2), so here black is
+  the base and the grey is the second. Text on the orange is dark.
 
 Offer the two that fit best, name your own pick with one reason, show them in the preview and wait for the choice.
 If none fits, build a new one from the product's subject and run it through the check.
