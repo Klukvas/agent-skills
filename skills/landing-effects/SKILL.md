@@ -86,6 +86,42 @@ A light alternative when a scroll effect is too much. It counts as the page's on
 - Never split words into letters for screen readers or for languages that join letters.
 - Feedback effects ("Copied", tab highlight, button fill) belong to `ui-quality`, not here.
 
+## Page transitions
+
+For a small public site where people browse works or designs. Not for working screens, sign-up or payment.
+
+- **Shared picture:** the clicked card's picture grows into the next page's main picture. The only one that explains
+  something: where the person went. Our first choice.
+- **Soft wipe:** the new page fades in from one side in ~250–400 ms. Quiet, suits most sites.
+- **Curtain** (curved, block, panel, torn paper, label with the page name): hides the page completely. One campaign or
+  portfolio site at most, under ~600 ms, never while data is loading behind it as an excuse for slowness.
+- Use the browser's View Transitions; without support the page simply opens. Back, a fast second click, opening in a new
+  tab and scroll position work as usual. With reduced motion there is no transition.
+- Melting gradients and stretched or liquid letters are for video (`video-styles`), not for a site.
+
+## Which tool
+
+Start with CSS and the browser. Add at most one library, load it only on the page that needs it, and name its weight.
+
+| Need | Tool |
+| --- | --- |
+| Fades, sticky, wipes, page transitions | CSS, View Transitions, scroll-driven animations |
+| Motion tied to state in a React app | Motion |
+| A long scene with exact timing | GSAP |
+| A designer's vector animation that reacts to the user | Rive; for plain playback Lottie |
+| A real 3D object that the visitor turns | Three.js, or React Three Fiber in a React app |
+| Many moving sprites in 2D | PixiJS |
+
+Ready-made effect kits (React Bits, Aceternity UI, Magic UI) are a source of the generic look: take an idea, rebuild it in
+the product's own style. Smooth-scroll libraries such as Lenis break the rule about never taking over scrolling.
+
+## If the page already has them
+
+- **Parallax:** layers move apart by no more than ~10–20% of the scroll distance, and text never moves against its
+  background. Off with reduced motion.
+- **Ticker:** slow enough to read a whole phrase (about 30–40 px per second), with a pause control, and nothing in it that
+  is not also written elsewhere. Better still, replace it with a plain line.
+
 ## Left out on purpose
 
 Image trail, tilt card, cursor label, and letters that are magnetic, repelled or trail the cursor need a mouse. Marquee and sideways scroll distract or lose people. Film grain is

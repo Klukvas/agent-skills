@@ -38,7 +38,25 @@ Write each language natively from the same facts, never line by line. Keep its o
 - Numbers, limits and trial terms match the billing code. Check it; if they differ, report it.
 - Each plan says who it is for. One is marked recommended. List what differs between plans, not every feature.
 
-## 7. Deliver
+## 7. Honest persuasion
+
+Use only when it is true and the person would not mind knowing why it is there.
+
+| Works | How to use it honestly |
+| --- | --- |
+| A head start | Count steps already done ("2 of 5 ready: account and date"), never invented ones |
+| People value what they built | Let them make something of their own before sign-up, and keep it after |
+| Give first | A useful free result before asking for money or contacts |
+| Price comparison | Compare with a real alternative or a price that was really charged. A per-day price stands next to the full sum |
+| A fresh start | Offer at a natural moment: new month, new season, a date the person gave |
+| A planned return | The person chooses when to be reminded, and can turn it off in one tap |
+| Something to share | A result worth showing, with no private data in it by default |
+
+Do not use: countdowns that restart, invented scarcity or "someone just bought", a plan added only to make another look
+good, random rewards, streaks that punish a missed day, guilt ("your pet is hungry"), blurred content as bait, or pressure
+with time already spent. They bring complaints and refunds, and some are illegal in consumer law.
+
+## 8. Deliver
 
 The text only; alternatives on request. Check headlines, buttons and plan cards at 390 px in every language: Ukrainian,
 Russian and Polish often run longer than English.

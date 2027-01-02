@@ -41,3 +41,27 @@ How to build it:
 3. After step two say plainly that something is missing. Step three adds it: the smallest change with the largest effect.
 4. Show 2–3 examples in the same rhythm, then one summary frame with all of them and the rule in numbers.
 5. Captions of 1–3 words, the key word in the colour being added. One call to action at the end.
+
+## Drawn presenter over real screens
+
+A way to tell a product story with no person on camera: a drawn host (in the reference, a pixel-art one) stands at the
+bottom while real screen recordings change behind.
+
+- The host has 5–7 poses: points, shows with an open hand, thinks, looks at a tablet, drinks. A new pose every 2–4 s.
+- The background changes every 1–2 s and always shows the thing being named.
+- Captions of 1–3 words in one bright box just above the host, the stressed word in bold italic.
+- Every few scenes the host leaves, so the screen can be read.
+- The host is our own character, not someone's mascot. Recordings show demo data only.
+
+## Scene changes
+
+Ways to get from one scene to the next, seen in a reel of page transitions. Choose one per video and repeat it.
+
+| Change | Looks like | Suits |
+| --- | --- | --- |
+| Curved wipe | A solid colour rises with a rounded edge | Most product videos |
+| Torn paper | The old scene is ripped away | Collage, news, paper styles |
+| Block wipe | Large rectangles slide in one after another | Posters, bold type |
+| Gradient melt | The picture dissolves into flowing colour and comes back as the next one | Music, mood |
+| Label curtain | A plain colour with the name of the next part | Chapters, lists |
+| Stretched or liquid type | The letters stretch or melt into the next words | Kinetic type |

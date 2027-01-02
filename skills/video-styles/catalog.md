@@ -36,6 +36,16 @@ These are estimates until a first sample is made.
 | Bauhaus | `bauhaus` | Circles, squares and triangles in primary colours (seen by name only) | Posters, geometry, culture | code |
 | Art deco | `art-deco` | Thin gold symmetrical lines on black | Evening invitations, premium events | code |
 | Neo-brutalism | `neo-brutalism` | Thick black borders, hard offset shadows, flat bright fills | Bold social ads, youth products | code |
+| Ink wash | `ink-wash` | Black brush strokes and grey washes on paper, one red accent | Calm stories, nature, philosophy | code, slow |
+| Rubber hose | `rubber-hose` | 1930s cartoon: bendy limbs, thick outline, few muted colours | Humour, mascots | code, slow |
+| Light painting | `light-painting` | A figure drawn by glowing trails on black | Night events, launches | code |
+| Stained glass | `stained-glass` | Coloured pieces between dark lead lines, light moving through | Ceremonies, history, gifts | code |
+| Words as a figure | `word-figure` | A silhouette filled with one repeated word, two colours | One strong word, posters | code |
+| Roman mosaic | `roman-mosaic` | Picture laid from small uneven stone tiles with visible joints, patterned border | History, food, travel | code |
+| Thick oil | `impasto-oil` | Heavy directional brush strokes, swirling sky, strong blue and yellow | Emotional moments, art | code, slow |
+| Night gouache | `night-gouache` | Matte dark blue layers, tree silhouettes, small warm lights | Evening stories, calm endings | code |
+| Botanical plate | `botanical-plate` | Fine-lined plants and insects with soft fills on plain paper, like an old atlas | Flowers, nature, invitations | code |
+| Art nouveau | `art-nouveau` | Flowing plant lines in an ornamental frame, muted green, gold and red | Posters, premium events, weddings | code, slow |
 
 ## Collage and data
 
@@ -55,6 +65,9 @@ These are estimates until a first sample is made.
 | Holographic | `holographic` | Rainbow foil that shifts colour as the object turns | Premium cards, tickets, launches | code |
 | Wireframe 3D | `wireframe-3d` | One object as a thin mesh, turning on a plain background | Technology, engineering, architecture | code |
 | Isometric blocks | `isometric` | Small blocks at a fixed angle that stack and move | How a system is built, processes | code |
+| Origami | `origami` | Everything folded from paper, sharp creases and soft shadows | Invitations, calm products, nature | code, slow |
+| Clockwork | `clockwork` | The hero as a brass machine with turning gears | How something works, craft | generator |
+| Petal swirl | `petal-swirl` | A figure made of petals that gather and fly apart | Weddings, flowers, wellbeing | generator |
 | Toy bricks | `toy-bricks` | Everything assembled from small plastic bricks | Building, kids, "put it together" | code, slow |
 | Toy city | `toy-city` | Pastel miniature town, soft shadows, shallow focus | Local services, delivery, logistics | code, slow |
 | Cinematic light | `cinematic-light` | Low sun, long shadows, rays and haze | Openings, endings, emotional moments | code, slow |

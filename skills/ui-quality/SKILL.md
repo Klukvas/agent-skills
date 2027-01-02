@@ -126,13 +126,50 @@ Apply a pattern only when you can name the artefact that makes its trigger true.
 - **Number roll (odometer).** Trigger: a single key number that changes while the user watches — a live counter, a total after a filter or plan switch. Roll only the digits that changed in ~200–400 ms with tabular numbers and reserved width; expose the final value once to screen readers. Skip on first load (no count-up from zero), in tables, for numbers that change more than about once a second, and for a price at the moment of payment.
 - **Tab glide.** Trigger: tabs or a segmented control where the user switches views in place. One shared highlight moves and resizes to the chosen tab by transform in ~150–250 ms and retargets if another tab is picked mid-flight. Selection and content switch at once; the highlight never delays them. Place it without animation on first load and after resize, keep it correct when the tab row scrolls or labels change length, and keep the selected state readable without colour or motion. Arrow keys work as in any tablist. Skip for page navigation that reloads the whole view.
 - **Step slide.** Trigger: a multi-step form or wizard. Next brings the new step in from the right, Back from the left (mirrored in RTL), a short ~16–32 px shift with a fade in ~200–250 ms rather than a full-width sweep. Keep entered data, move focus to the new step's heading, and let browser Back match the direction. With reduced motion use a plain fade. Skip for ordinary page navigation and for steps that only reveal one more field.
+- **Search.** Trigger: a list or catalogue people look things up in. Suggestions appear as the person types (wait ~150–250 ms, drop outdated answers), the matching part is marked, arrows and Enter work, Escape closes. Keep recent searches where that is not private. Filters sit next to the field as chips with the number of results, and the query with its filters lives in the URL. A typo is corrected with "Showing results for …" and a way back to the exact words. Nothing found: repeat the query, offer to clear filters or 2–3 near options. Voice, flashlight and terminal looks are decoration. Skip for lists that fit on one screen.
 - **Expanding nav item.** Trigger: a bottom bar or compact icon menu with 3–5 destinations. The active item opens into icon plus label while the others stay icons; animate in ~200 ms and retarget on a fast second tap. Every icon keeps an accessible name and its hit area. Skip when all labels fit: visible labels are clearer.
+
+## Easy to understand
+
+Questions for a new screen or flow, based on the known UX laws. A "no" is a finding only if you can name what the user gets wrong or loses.
+
+- **Familiar:** do the cart, search, settings and login look and sit where people expect them from other sites? Be original in the look, not in the controls.
+- **Grouped:** is related content closer together than unrelated content, or inside one shared area? A label sits next to its own field.
+- **Same look, same behaviour:** does everything that looks like a button act like one, and nothing else look like it?
+- **One thing stands out:** can you name the main thing on the screen in two seconds? If three things shout, none does.
+- **Revealed in steps:** are rare options behind "More" or a later step, with the common path short?
+- **Chosen, not remembered:** do lists, recent items, hints and the earlier answers stay visible, so nobody has to recall them from another screen?
+- **The system does the work:** are defaults, known data and calculations filled in instead of asked?
+- **Forgiving input:** are spaces, dashes, letter case and phone formats accepted and cleaned up?
+- **Ready default:** is the most common choice already selected? Only a free or neutral one: never a paid extra, a longer plan or a consent.
+- **No lesson first:** can people start at once, with a hint at the place where it is needed, instead of a tour in a window? They close tours unread.
+- **Ends of the list:** are the most important items first and last in a menu or list, not in the middle?
+- **Labels at the thing:** do chart lines and steps carry their name right there, rather than in a separate legend?
+- **Visible progress:** does a long flow show how far the user is and what is left?
+- **A good ending:** does the last screen say what happened and what comes next, rather than drop the user on an empty page?
+
+## Calm motion
+
+Motion that feels busy is usually too slow, too far or endless. Check what already moves; these are limits, not a list of things to add. Times are starting points and the project's motion tokens win.
+
+- **Menus and dropdowns** open in ~120–180 ms and close no slower. Longer reads as lag.
+- **Entrances travel little:** ~8–16 px with a fade, not a slide across the screen.
+- **Views crossfade.** No blank frame between two tabs, charts or states: the old one stays until the new one is ready.
+- **Hover zoom is tiny:** up to ~1.02–1.03, inside a clipped frame, and only on something that can be clicked. `ai-slop-check` E6 flags the habit.
+- **Same kind, same timing.** Cards, menus or dialogs of one kind share one duration and one easing.
+- **Errors are calm.** They appear in place with a short fade: no bounce, no shake, least of all for payment.
+- **Attention pulses stop** after two. An endless pulse reads as an alarm.
+- **The more often, the less motion.** An action done dozens of times a day (keyboard selection, search list, switching rows) answers at once, without animation. Save motion for rare events.
+- **Late spinner.** In a button or small area show it only after ~300 ms, then keep it at least ~400 ms, so that it never flashes.
 
 ## Polish pass
 
 Small defects to look for once the rules above pass. Report them as `minor` or `nit`, except where noted. The project's own tokens win.
 
 - **Fewer alignment lines.** Icon, heading, text and button in one block share one left edge; count the edges and remove the stray one.
+- **The next step is big and near.** In a dialog the main button is wide and close to the content; a small cross in the corner is never the only way out.
+- **Short menus.** Show the 3–5 common actions first and put the rest under "More". A long list needs groups or search.
+- **Every press answers within ~100 ms,** and the result or a progress state is visible within ~400 ms.
 - **Neutrals share one hue.** Warm and cool greys are not mixed on one screen.
 - **Buttons stay on one line** at 320–390 px in the longest language. Shorten the label or stack the buttons; do not shrink the text.
 - **Focus ring is kept.** No `outline: none` without a visible `:focus-visible` replacement (`major`).
@@ -145,6 +182,23 @@ Small defects to look for once the rules above pass. Report them as `minor` or `
 - **Codes and keys** use `font-variant-numeric: slashed-zero` if the font has it, so 0 and O differ.
 - **Large quotes** hang the opening mark outside the text edge.
 - **Public pages have their own title, description and preview image**; paste the link into a chat to see it.
+
+## Whole-site check
+
+Before the first launch of a public site, or when asked to check the whole site. Skip for a single screen. Crawl the running site; do not judge from code alone.
+
+- **No dead links.** Every internal link, the footer included, opens a real page; no `href="#"` and no empty pages. External links answer.
+- **No dead buttons.** Press each one: something visible happens, and success and failure both say so in words (rule 9).
+- **Navigation matches the site.** No items for pages that do not exist. On a phone the menu opens, closes and reaches every section.
+- **Own 404 page** with a way back, served with status 404, not 200.
+- **Logo leads home.** Phone numbers are `tel:` links, email addresses are `mailto:` links.
+- **Favicon and app icon** are the product's own, not the framework's.
+- **Copyright year** comes from the current date, or is left out.
+- **Images** are sized for the place they fill, in a modern format, lazy below the first screen. Name the heaviest files with their weight.
+- **No sideways scroll on any page** at 320 and 390 px, not only on the home page (rule 10).
+- Titles, descriptions and preview images: see Polish pass. Leftover placeholder text: `ai-slop-check`, E7.
+
+Dead links and buttons are `major`, or `blocker` on the path to sign-up or payment. The rest are `minor`.
 
 ## Do not cargo-cult
 

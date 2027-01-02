@@ -44,6 +44,10 @@ Values are in `palettes.json`, the visual page is `preview.html`.
 | Polar white, glacier blue and racing red | `polar-glacier-red` | Light product pages, gadgets, travel, delivery | Screens full of errors: the accent competes with error red |
 | Matte black, storm grey and safety orange | `black-storm-orange` | Tools, equipment, dark dashboards | Screens full of warnings |
 | Dark brown and gold | `brown-gold` | Premium services, jewellery, wellbeing, evening events | Dense working screens |
+| Dark brown, chocolate and neon orange | `brown-chocolate-orange` | Coffee, food, audio, courses, evening pages | Screens full of warnings: the accent competes with warning orange |
+| Matte black, stone grey and lime | `black-stone-lime` | Travel, outdoor gear, sport, technical products | Screens with many success states: the accent is close to success green |
+| Matte black, ocean green and neon red | `black-ocean-red` | Clothing, shops, seasonal offers | Screens full of errors: the accent competes with error red |
+| White, forest green and hot pink | `white-forest-pink` | Food, flowers, gifts, shops | Finance, documents, calm services |
 
 - `obsidian-red`: text on the red is black; white on it fails (4.2).
 - `raspberry-butter`: the pink passes on the raspberry only just, so `muted` equals `text`; separate by size and weight.
@@ -57,6 +61,10 @@ Values are in `palettes.json`, the visual page is `preview.html`.
 - `polar-glacier-red`: the glacier blue is a fill with dark text on it, never text on white.
 - `black-storm-orange`: the reference uses the grey as the base, but orange on it is too weak (about 2), so here black is
   the base and the grey is the second. Text on the orange is dark.
+- `brown-chocolate-orange`, `black-stone-lime`, `black-ocean-red`: text on the loud colour is dark; white on it fails in all
+  three. The chocolate is close to the base: add a line or space between blocks.
+- `white-forest-pink`: the reference has a vanilla base; here it is neutral white. Text on the pink is dark, and the pink is
+  never small text on white.
 
 Offer the two that fit best, name your own pick with one reason, show them in the preview and wait for the choice.
 If none fits, build a new one from the product's subject and run it through the check.

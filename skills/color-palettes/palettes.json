@@ -82,5 +82,33 @@
     "avoid_for": "Dense working screens, screens with many warnings",
     "base": "#221A0C", "surface": "#2E2413", "second": "#826731", "text": "#F3EEE3", "muted": "#B3A78F", "line": "#453820",
     "accent": "#F5BA45", "on_accent": "#221A0C", "on_second": "#FFFFFF"
+  },
+  "brown-chocolate-orange": {
+    "title": "Dark brown, chocolate and neon orange", "mode": "dark",
+    "good_for": "Coffee, food, audio, courses, evening pages",
+    "avoid_for": "Screens full of warnings: the accent competes with warning orange",
+    "base": "#211109", "surface": "#2D1A10", "second": "#501F04", "text": "#F5ECE6", "muted": "#B8A296", "line": "#47301F",
+    "accent": "#F55F0D", "on_accent": "#211109", "on_second": "#FFFFFF"
+  },
+  "black-stone-lime": {
+    "title": "Matte black, stone grey and lime", "mode": "dark",
+    "good_for": "Travel, outdoor gear, sport, technical products",
+    "avoid_for": "Screens with many success states: the accent is close to success green",
+    "base": "#171817", "surface": "#222422", "second": "#8A9590", "text": "#EEF1EF", "muted": "#A3ACA7", "line": "#363A38",
+    "accent": "#AFF731", "on_accent": "#171817", "on_second": "#171817"
+  },
+  "black-ocean-red": {
+    "title": "Matte black, ocean green and neon red", "mode": "dark",
+    "good_for": "Clothing, shops, seasonal offers",
+    "avoid_for": "Screens full of errors: the accent competes with error red",
+    "base": "#131A1B", "surface": "#1C2628", "second": "#1E5A60", "text": "#EAF1F1", "muted": "#9BACAE", "line": "#2E3C3E",
+    "accent": "#F73831", "on_accent": "#000000", "on_second": "#FFFFFF"
+  },
+  "white-forest-pink": {
+    "title": "White, forest green and hot pink", "mode": "light",
+    "good_for": "Food, flowers, gifts, shops, cheerful light pages",
+    "avoid_for": "Finance, documents, calm services",
+    "base": "#F5F6F5", "surface": "#FFFFFF", "second": "#143E2B", "text": "#143E2B", "muted": "#51665B", "line": "#D6DED9",
+    "accent": "#FF2B86", "on_accent": "#0B1A12", "on_second": "#FFFFFF"
   }
 }
